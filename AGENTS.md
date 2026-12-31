@@ -51,7 +51,7 @@ Proofmark is built in layers over one expression tree:
 
 ## Foundations
 
-Proofmark adopts [rtkelly-labs/foundations](https://github.com/rtkelly-labs/foundations) at one commit,
+Proofmark adopts [umbound/foundations](https://github.com/umbound/foundations) at one commit,
 pinned by full SHA in `paket.dependencies`, `paket.lock`, `.github/workflows/ci.yml` and `.copier/*.yml`.
 Bump them together in one PR (`dotnet paket update --group Build`); the `ci` conformance check fails while they disagree.
 
@@ -61,13 +61,13 @@ Restore Paket and pinned fixtures before building, one project at a time with `-
 
 ```bash
 dotnet tool restore && dotnet paket restore
-dotnet run paket-files/build/github.com/rtkelly-labs/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json
+dotnet run paket-files/build/github.com/umbound/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json
 dotnet build src/Proofmark.Cel/Proofmark.Cel.csproj -c Release -m:2
 dotnet restore Proofmark.slnx && dotnet format Proofmark.slnx --no-restore --verify-no-changes
 dotnet test --project tests/Proofmark.Cel.Tests/Proofmark.Cel.Tests.csproj -c Release --framework net11.0 \
   --coverlet --coverlet-output-format json --coverlet-include '[Proofmark.Cel]*'
-dotnet run paket-files/build/github.com/rtkelly-labs/foundations/dotnet/scripts/coverage-floor.cs -- TestResults/coverage.*.json
-dotnet run paket-files/build/github.com/rtkelly-labs/foundations/dotnet/scripts/check-conformance.cs -- --require-answers
+dotnet run paket-files/build/github.com/umbound/foundations/dotnet/scripts/coverage-floor.cs -- TestResults/coverage.*.json
+dotnet run paket-files/build/github.com/umbound/foundations/dotnet/scripts/check-conformance.cs -- --require-answers
 dotnet run eng/build.cs -- --target=AotSmoke
 dotnet run eng/build.cs -- --target=TestPacked
 ```

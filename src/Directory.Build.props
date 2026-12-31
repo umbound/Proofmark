@@ -11,7 +11,7 @@
 
   <PropertyGroup>
     <Authors>Ryan Kelly</Authors>
-    <PackageProjectUrl>https://github.com/rtkelly-labs/Proofmark</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/umbound/Proofmark</PackageProjectUrl>
     <PackageIcon>proofmark-128.png</PackageIcon>
   </PropertyGroup>
 

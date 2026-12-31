@@ -143,7 +143,7 @@ public sealed class ConformanceSuite
         if (!Directory.Exists(TestData))
         {
             throw new DirectoryNotFoundException(
-                $"Pinned cel-conformance fixtures not found at '{TestData}'. Run: dotnet run paket-files/build/github.com/rtkelly-labs/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json");
+                $"Pinned cel-conformance fixtures not found at '{TestData}'. Run: dotnet run paket-files/build/github.com/umbound/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json");
         }
 
         var cases = new Dictionary<string, TextMessage>(StringComparer.Ordinal);

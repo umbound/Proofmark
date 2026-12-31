@@ -2,6 +2,7 @@ name: PR Conventional Title Check
 
 on:
   pull_request:
+    branches: [ main ]
     types:
       - opened
       - edited

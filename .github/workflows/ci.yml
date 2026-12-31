@@ -61,7 +61,7 @@ jobs:
     if: needs.changes.outputs.code == 'true'
     permissions:
       contents: read
-    uses: rtkelly-labs/foundations/.github/workflows/dotnet-ci.yml@472926686c0fa85c508d09f5d7bde50c9fff29c4
+    uses: umbound/foundations/.github/workflows/dotnet-ci.yml@f7957050f3b30b69d7d1b5b17f20af78f0e07782
     with:
       solution: Proofmark.slnx
       shards: >-
@@ -227,9 +227,9 @@ jobs:
   docs:
     permissions:
       contents: read
-    uses: rtkelly-labs/foundations/.github/workflows/docs.yml@472926686c0fa85c508d09f5d7bde50c9fff29c4
+    uses: umbound/foundations/.github/workflows/docs.yml@f7957050f3b30b69d7d1b5b17f20af78f0e07782
     with:
-      foundations-ref: 472926686c0fa85c508d09f5d7bde50c9fff29c4
+      foundations-ref: f7957050f3b30b69d7d1b5b17f20af78f0e07782
       strict: true
 
   # The one required gate: foundations conformance, then every job above passed or was skipped. New jobs go in its
@@ -257,9 +257,9 @@ jobs:
         run: dotnet tool restore && dotnet paket restore --group Build
 
       - name: Check foundations conformance
-        run: dotnet run paket-files/build/github.com/rtkelly-labs/foundations/dotnet/scripts/check-conformance.cs -- --require-answers
+        run: dotnet run paket-files/build/github.com/umbound/foundations/dotnet/scripts/check-conformance.cs -- --require-answers
 
       - name: Verify all required jobs succeeded
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
-        run: dotnet run paket-files/build/github.com/rtkelly-labs/foundations/dotnet/scripts/require-jobs-succeeded.cs
+        run: dotnet run paket-files/build/github.com/umbound/foundations/dotnet/scripts/require-jobs-succeeded.cs

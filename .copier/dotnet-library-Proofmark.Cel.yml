@@ -1,6 +1,6 @@
 # Changes here will be overwritten by Copier; do not edit manually.
 _commit: 4729266
-_src_path: gh:rtkelly-labs/foundations
+_src_path: gh:umbound/foundations
 aot_compatible: true
 dotnet_archetype: library
 library_name: Proofmark.Cel
