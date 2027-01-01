@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier; do not edit manually.
-_commit: 4729266
+_commit: f795705
 _src_path: gh:umbound/foundations
 coverage_floor: 100
 dotnet_sdk_version: 11.0.100
