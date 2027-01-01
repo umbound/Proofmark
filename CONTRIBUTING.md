@@ -34,7 +34,7 @@ We follow a strict, modern GitHub workflow across our repositories:
    - For .NET projects, restore Paket first: `Directory.Build.props` imports the shared build files it restores.
      ```bash
      dotnet tool restore && dotnet paket restore
-     dotnet run paket-files/build/github.com/rtkelly-labs/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json
+     dotnet run paket-files/build/github.com/umbound/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json
      dotnet build Proofmark.slnx --configuration Release
      dotnet test --project tests/Proofmark.Cel.Tests/Proofmark.Cel.Tests.csproj --configuration Release
      dotnet format Proofmark.slnx --no-restore --verify-no-changes

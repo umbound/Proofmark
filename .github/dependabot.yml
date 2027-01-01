@@ -10,7 +10,7 @@ updates:
     cooldown:
       default-days: 7
     ignore:
-      - dependency-name: "rtkelly-labs/foundations*"
+      - dependency-name: "umbound/foundations*"
     groups:
       github-actions:
         patterns: [ "*" ]

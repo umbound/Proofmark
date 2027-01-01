@@ -20,7 +20,7 @@ internal static class CucumberData
         if (!Directory.Exists(path))
         {
             throw new DirectoryNotFoundException(
-                $"Pinned cucumber/gherkin fixtures not found at '{path}'. Run: dotnet run paket-files/build/github.com/rtkelly-labs/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json");
+                $"Pinned cucumber/gherkin fixtures not found at '{path}'. Run: dotnet run paket-files/build/github.com/umbound/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json");
         }
 
         return path;

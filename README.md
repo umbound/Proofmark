@@ -36,7 +36,7 @@ about software behaviour: a small expression language plus an engine.
 architecture guards and NativeAOT smoke checks. `Proofmark.Generator` reads the claims in doc comments but **does not
 generate tests yet**: a claim in your code is not checked, and no warning says so. It is not published as a package.
 Build settings, analyzers and CI come from the shared
-[foundations](https://github.com/rtkelly-labs/foundations) baseline, pinned by commit.
+[foundations](https://github.com/umbound/foundations) baseline, pinned by commit.
 
 ## Build
 
@@ -46,7 +46,7 @@ running the suites. `eng/build.cs` and the net10.0 test target run on the .NET 1
 
 ```bash
 dotnet tool restore && dotnet paket restore
-dotnet run paket-files/build/github.com/rtkelly-labs/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json
+dotnet run paket-files/build/github.com/umbound/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json
 dotnet build src/Proofmark.Cel/Proofmark.Cel.csproj -c Release
 dotnet test --project tests/Proofmark.Cel.Tests/Proofmark.Cel.Tests.csproj -c Release
 dotnet run eng/build.cs -- --target=AotSmoke

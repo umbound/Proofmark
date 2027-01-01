@@ -8,7 +8,7 @@
 
 ## Reporting a Vulnerability
 
-We take the security of `rtkelly-labs/Proofmark` seriously. If you believe you have found a security vulnerability, please report it responsibly:
+We take the security of `umbound/Proofmark` seriously. If you believe you have found a security vulnerability, please report it responsibly:
 
 1. **Do NOT open a public GitHub issue.**
 2. Report vulnerabilities privately via **GitHub Security Advisories** on the repository, or email the maintainer at `ryan@ryankelly.dev`.

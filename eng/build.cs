@@ -100,7 +100,7 @@ Task("Restore")
         RunDotNet("paket restore");
         if (System.IO.File.Exists("git-pins.json"))
         {
-            RunDotNet("run paket-files/build/github.com/rtkelly-labs/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json");
+            RunDotNet("run paket-files/build/github.com/umbound/foundations/dotnet/scripts/git-restore.cs -- --manifest git-pins.json");
         }
 
         RunDotNet($"restore {Solution}");
@@ -262,7 +262,7 @@ Task("CoverageFrameworks")
             throw new InvalidOperationException($"Expected {suites.Length} non-empty coverage reports in {results}, found {reports.Length}.");
         }
 
-        RunDotNet($"run paket-files/build/github.com/rtkelly-labs/foundations/dotnet/scripts/coverage-floor.cs -- {string.Join(" ", reports.Select(r => $"\"{r}\""))}");
+        RunDotNet($"run paket-files/build/github.com/umbound/foundations/dotnet/scripts/coverage-floor.cs -- {string.Join(" ", reports.Select(r => $"\"{r}\""))}");
     });
 
 // Release targets, run by .github/workflows/release.yml in its read-only jobs:
@@ -530,7 +530,7 @@ string Notes(string key, ReleasePackage package, NuGetVersion version, HashSet<s
 
 static bool ReleaseExists(string tag)
 {
-    var repo = Environment.GetEnvironmentVariable("GITHUB_REPOSITORY") ?? "rtkelly-labs/Proofmark";
+    var repo = Environment.GetEnvironmentVariable("GITHUB_REPOSITORY") ?? "umbound/Proofmark";
     var (exit, _) = RunCaptured("gh", ["release", "view", tag, "--repo", repo, "--json", "tagName"], throwOnError: false);
     return exit == 0;
 }
